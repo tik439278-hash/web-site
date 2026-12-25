@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do you love me?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fff0f5, #ffe4ec, #fdfbfb);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .card {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 40px 32px;
+      border-radius: 28px;
+      box-shadow: 0 12px 35px rgba(255, 130, 171, 0.2);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #d6336c;
+      margin-bottom: 32px;
+      font-weight: 700;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+
+    #yesBtn {
+      background: #ff6b9e;
+      color: white;
+      font-size: 1.15rem;
+      padding: 14px 32px;
+      box-shadow: 0 6px 18px rgba(255, 107, 158, 0.35);
+      z-index: 2;
+    }
+
+    #yesBtn:hover {
+      background: #ff4d8a;
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background: #f1f3f5;
+      color: #495057;
+      font-size: 1.15rem;
+      padding: 14px 32px;
+      z-index: 1;
+    }
+
+    #noBtn:hover {
+      background: #e9ecef;
+    }
+
+    /* Popup Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 224, 235, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .popup {
+      background: #ffffff;
+      padding: 44px 36px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(214, 51, 108, 0.25);
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-width: 90%;
+    }
+
+    .popup p {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #d6336c;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Do you love me?</h1>
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="popupOverlay">
+    <div class="popup">
+      <p>ilym meysairng🍡🤍</p>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const popupOverlay = document.getElementById('popupOverlay');
+
+    const noMessages = [
+      'No',
+      'Are you sure?',
+      'Really sure?',
+      'Think again 🥺',
+      'Please?',
+      'Don\'t do this to me',
+      'You\'re breaking my heart',
+      'Just click Yes!'
+    ];
+
+    let noClicks = 0;
+    let currentFontSize = 1.15;
+    let currentPaddingY = 14;
+    let currentPaddingX = 32;
+
+    noBtn.addEventListener('click', () => {
+      noClicks++;
+
+      // Grow the Yes button every time No is clicked
+      currentFontSize += 0.45;
+      currentPaddingY += 8;
+      currentPaddingX += 16;
+
+      yesBtn.style.fontSize = `${currentFontSize}rem`;
+      yesBtn.style.padding = `${currentPaddingY}px ${currentPaddingX}px`;
+
+      // Cycle playful text on the No button
+      noBtn.textContent = noMessages[Math.min(noClicks, noMessages.length - 1)];
+    });
+
+    yesBtn.addEventListener('click', () => {
+      popupOverlay.classList.add('show');
+    });
+  </script>
+
+</body>
+</html>
